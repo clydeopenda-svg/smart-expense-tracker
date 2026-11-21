@@ -1,5 +1,17 @@
 import os
 import sys
+import tempfile
+
+# app.py creates and migrates its database as soon as it is imported, using
+# DATABASE_PATH or "expenses.db" in the current directory. Point it at a
+# throwaway file before the import below, so running the tests never creates
+# or alters a real database. The fixture then gives each test its own file.
+# load_dotenv() does not override variables that are already set, so a .env
+# file cannot redirect the tests back to a real database either.
+os.environ["DATABASE_PATH"] = os.path.join(
+    tempfile.mkdtemp(prefix="expense-tracker-tests-"),
+    "import.db",
+)
 
 sys.path.insert(
     0,
