@@ -182,6 +182,14 @@ function getErrorMessage(err, fallback) {
     return "Unable to reach the server. Check your connection and try again.";
   }
 
+  // response.json() throws a SyntaxError when the body isn't JSON, for example
+  // the empty 500 the Vite dev proxy returns while the backend is down, or a
+  // hosting provider's HTML error page. Its message ("Unexpected token '<'...")
+  // means nothing to users, so show a plain explanation instead.
+  if (err instanceof SyntaxError) {
+    return "The server sent an unexpected response. Please try again in a moment.";
+  }
+
   return err.message || fallback;
 }
 
