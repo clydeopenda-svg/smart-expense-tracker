@@ -30,7 +30,12 @@ else:
     )
 
 
-DATABASE = os.getenv("DATABASE_PATH", "expenses.db")
+# Vercel's serverless file system is read-only except for /tmp, so the
+# default database file must live there in production. Note that /tmp is
+# wiped whenever Vercel starts a fresh instance; set DATABASE_PATH (or move
+# to a hosted database) for data that must persist.
+DEFAULT_DATABASE = "/tmp/expenses.db" if os.getenv("VERCEL") else "expenses.db"
+DATABASE = os.getenv("DATABASE_PATH", DEFAULT_DATABASE)
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-me")
 TOKEN_EXPIRY_DAYS = 7
 

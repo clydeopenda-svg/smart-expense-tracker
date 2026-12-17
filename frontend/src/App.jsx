@@ -1,4 +1,6 @@
+import AuthHero from "./AuthHero.jsx";
 import { useEffect, useRef, useState } from "react";
+import { formatLocalDate } from "./date.js";
 
 const API_BASE_URL = "/api";
 const API_URL = `${API_BASE_URL}/transactions`;
@@ -215,7 +217,7 @@ function App() {
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("Food");
-  const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
+  const [date, setDate] = useState(formatLocalDate);
 
   const [formError, setFormError] = useState("");
 
@@ -870,7 +872,7 @@ function App() {
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    const today = new Date().toISOString().split("T")[0];
+    const today = formatLocalDate();
 
     link.href = url;
     link.download = `transactions-${today}.csv`;
@@ -913,7 +915,12 @@ function App() {
         </nav>
 
         <main className="auth-main" id="main-content">
+          <AuthHero />
+
           <section className="dashboard-card auth-card" aria-labelledby="auth-title">
+            <p className="px-eyebrow auth-card-eyebrow">
+              {authMode === "login" ? "Sign in" : "New account"}
+            </p>
             <div className="auth-tabs" role="tablist" aria-label="Choose login or register">
               <button
                 type="button"
@@ -1076,7 +1083,9 @@ function App() {
         <section className="hero-section" aria-labelledby="dashboard-title">
           <div>
             <p className="section-kicker">YOUR MONEY AT A GLANCE</p>
-            <h1 id="dashboard-title">Take control of your money.</h1>
+            <h1 id="dashboard-title">
+              Take control of <em>your money.</em>
+            </h1>
             <p className="hero-description">
               Track your spending, manage your budget, and understand where
               your money goes.
